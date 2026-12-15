@@ -1,0 +1,86 @@
+{
+  "cnn_embedding_share_pct": 21.549631921770924,
+  "cnn_emb_share_pct": 21.549631921770924,
+  "gradcam_methods": [
+    "gradcam",
+    "saliency_fallback"
+  ],
+  "gradcam_samples": [
+    {
+      "sample_index": 266,
+      "class": "Confirmed",
+      "true_label": "Confirmed",
+      "pred_label": "Confirmed",
+      "confidence": 0.7470844388008118,
+      "method_used": "gradcam"
+    },
+    {
+      "sample_index": 34,
+      "class": "Confirmed",
+      "true_label": "Confirmed",
+      "pred_label": "Confirmed",
+      "confidence": 0.743963360786438,
+      "method_used": "gradcam"
+    },
+    {
+      "sample_index": 590,
+      "class": "Candidate",
+      "true_label": "Candidate",
+      "pred_label": "Candidate",
+      "confidence": 0.7031263113021851,
+      "method_used": "gradcam"
+    },
+    {
+      "sample_index": 522,
+      "class": "Candidate",
+      "true_label": "Candidate",
+      "pred_label": "Candidate",
+      "confidence": 0.6167559623718262,
+      "method_used": "gradcam"
+    },
+    {
+      "sample_index": 443,
+      "class": "False Positive",
+      "true_label": "False Positive",
+      "pred_label": "False Positive",
+      "confidence": 1.0,
+      "method_used": "saliency_fallback"
+    },
+    {
+      "sample_index": 449,
+      "class": "False Positive",
+      "true_label": "False Positive",
+      "pred_label": "False Positive",
+      "confidence": 1.0,
+      "method_used": "gradcam"
+    }
+  ],
+  "n_shap_base_samples": 1000,
+  "n_shap_queue_samples": 600,
+  "top_base_features": [
+    "koi_model_snr",
+    "koi_prad",
+    "koi_duration_err1",
+    "koi_duration_err2",
+    "koi_steff_err2",
+    "koi_period",
+    "koi_impact",
+    "fpp_koi_period",
+    "koi_duration",
+    "koi_tce_plnt_num"
+  ],
+  "top_queue_collapsed_features": [
+    "CNN-embedding (64-d total)",
+    "koi_duration_err1",
+    "koi_prad",
+    "koi_duration_err2",
+    "koi_insol",
+    "koi_tce_plnt_num",
+    "koi_steff_err2",
+    "koi_impact",
+    "fpp_av_err1",
+    "koi_model_snr"
+  ],
+  "n_xai_astro_agree": 13,
+  "n_xai_astro_total": 15
+}

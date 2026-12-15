@@ -19,3 +19,8 @@
 - **Context:** `src/metrics.py` defines `CLASS_NAMES = ["Confirmed", "Candidate", "False Positive"]` and `CONFIRMED_IDX = 0`, requiring integer class indices to match across all modeling and XAI phases.
 - **Alternatives:** (a) Alphabetical encoding (`CANDIDATE=0`), (b) Map `CONFIRMED -> 0`, `CANDIDATE -> 1`, `FALSE POSITIVE -> 2`.
 - **Decision:** Mapped `koi_disposition` as `{"CONFIRMED": 0, "CANDIDATE": 1, "FALSE POSITIVE": 2}` and persisted the canonical mapping in `artifacts/preprocessors/class_mapping.json`.
+
+## D005 — Phase 4 Light-Curve Acquisition (4,000-Object Confirmed-Inclusive Subsample & STScI HTTP)
+- **Context:** `lightkurve.search_lightcurve()` queries MAST Observations one KIC at a time (~55–70s latency per star), and downloading all 9,564 KOIs across all 17 quarters would take >10 hours and risk disk bloat on a 34 GB free drive.
+- **Alternatives:** (a) Download all 9,564 KOIs sequentially via `search_lightcurve`, (b) Fetch Kepler `_llc.fits` directly from STScI's public HTTP archive (`archive.stsci.edu/pub/kepler/lightcurves/`) with `max_workers=4`, parse in memory with `astropy.io.fits` -> `lightkurve.KeplerLightCurve`, stitch 2–7 quarters (scaled by orbital period), and cache only compact 201-bin `.npz` files for a 4,000-KOI subsample including all 2,746 Confirmed KOIs.
+- **Decision:** Chose (b), preserving all 2,746 Confirmed KOIs plus stratified Candidate (365) and False Positive (889) KOIs across exact Phase 2 splits, with zero raw FITS disk cache accumulation.

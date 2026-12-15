@@ -1,0 +1,16 @@
+shap_rank,feature,mean_abs_shap,importance_share_pct,astrophysical_category,expected_physical_role,agrees_with_astrophysics
+1,CNN-embedding (64-d total),1.455095938398208,21.549631921770924,Learned Light-Curve Morphology,"1D CNN phase-folded transit morphology representation (U/V-shape, ingress/egress)",True
+2,koi_duration_err1,0.6366291266617675,9.428329080034265,Transit Geometry & Signal,Transit chord duration; flags V-shaped grazing or stellar eclipsing-binary durations,True
+3,koi_prad,0.3713399490166921,5.499458151170351,Planetary Properties,Inferred planet radius; large radii (> ~20 R_earth) indicate stellar false positives,True
+4,koi_duration_err2,0.3560579527893181,5.273135346577602,Transit Geometry & Signal,Transit chord duration; flags V-shaped grazing or stellar eclipsing-binary durations,True
+5,koi_insol,0.27425739689245043,4.061688167009336,Planetary Irradiation,Equilibrium temperature / insolation flux; characterizes orbital heating regime,True
+6,koi_tce_plnt_num,0.27352133287344865,4.0507872303344605,Auxiliary / Positional Metadata,"Sky coordinate, ephemeris zero-point, or non-physical metadata",False
+7,koi_steff_err2,0.26767776579906544,3.96424536306641,Host Star Properties,Host star Teff / log(g) / R* / magnitude; sets stellar baseline for radius and dilution,True
+8,koi_impact,0.2013152411193975,2.981431829946012,Transit Geometry & Signal,Impact parameter b; distinguishes central planetary transits from grazing binaries,True
+9,fpp_av_err1,0.19858383014138478,2.9409802695712006,Auxiliary Catalog Feature,Catalog or engineered descriptor without a primary transit-physics prior,False
+10,koi_model_snr,0.17719428479050597,2.6242060850505076,Detection Significance,Transit signal-to-noise / event statistic; separates coherent transits from noise,True
+11,fpp_smass_err2,0.16644398715890324,2.464996681122444,Host Star Properties,Host star Teff / log(g) / R* / magnitude; sets stellar baseline for radius and dilution,True
+12,koi_steff_err1,0.16193752857856453,2.398257079207323,Host Star Properties,Host star Teff / log(g) / R* / magnitude; sets stellar baseline for radius and dilution,True
+13,fpp_koi_period,0.15233804340066853,2.2560909396674966,Orbital Kinematics,Orbital period; constrains Keplerian geometry and periodic transit repeatability,True
+14,koi_impact_err2,0.1508032418593939,2.233360886332427,Transit Geometry & Signal,Impact parameter b; distinguishes central planetary transits from grazing binaries,True
+15,koi_impact_err1,0.12041313721897798,1.7832905151746428,Transit Geometry & Signal,Impact parameter b; distinguishes central planetary transits from grazing binaries,True

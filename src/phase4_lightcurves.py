@@ -1,9 +1,9 @@
 """Phase 4: Kepler light-curve download, detrending, phase-folding, 1D CNN, and embeddings."""
 from __future__ import annotations
 
+import io
 import logging
 import re
-import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -14,6 +14,8 @@ import lightkurve as lk
 import numpy as np
 import pandas as pd
 import requests
+from astropy.io import fits
+from astropy.time import Time
 from scipy.stats import binned_statistic
 
 import config
@@ -185,22 +187,36 @@ def _list_kepler_fits_urls(kepid: int, max_quarters: int) -> list[str]:
     return [f"{dir_url}{fname}" for fname in files[:max_quarters]]
 
 
+def _parse_kepler_fits_bytes(content: bytes) -> Any | None:
+    """Parse Kepler LLC FITS bytes in memory into a `KeplerLightCurve`."""
+    with fits.open(io.BytesIO(content), memmap=False) as hdul:
+        tab = hdul[1].data
+        time_arr = np.asarray(tab["TIME"], dtype=float)
+        col_names = set(tab.names or [])
+        flux_col = "PDCSAP_FLUX" if "PDCSAP_FLUX" in col_names else "SAP_FLUX"
+        flux_arr = np.asarray(tab[flux_col], dtype=float)
+        if "SAP_QUALITY" in col_names:
+            qual_ok = np.asarray(tab["SAP_QUALITY"], dtype=int) == 0
+        else:
+            qual_ok = np.ones(len(time_arr), dtype=bool)
+        mask = qual_ok & np.isfinite(time_arr) & np.isfinite(flux_arr)
+        if int(mask.sum()) < 25:
+            return None
+        return lk.KeplerLightCurve(time=Time(time_arr[mask], format="bkjd"), flux=flux_arr[mask])
+
+
 def _download_and_stitch_star(kepid: int, max_quarters: int) -> Any:
-    """Download star FITS quarters into a temporary directory, stitch, and clean."""
+    """Download star FITS quarters in memory, parse via lightkurve, stitch, and clean."""
     urls = _list_kepler_fits_urls(kepid, max_quarters=max_quarters)
     lcs = []
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        tmp_path = Path(tmp_dir)
-        for idx, url in enumerate(urls):
-            resp = _request_with_retry(url, timeout=40.0, max_retries=3)
-            fpath = tmp_path / f"q_{idx}.fits"
-            fpath.write_bytes(resp.content)
-            try:
-                lc = lk.read(str(fpath))
-                if lc is not None and len(lc) > 0:
-                    lcs.append(lc)
-            except Exception as exc:
-                logger.debug("Skipping unreadable FITS %s: %s", url, exc)
+    for url in urls:
+        resp = _request_with_retry(url, timeout=30.0, max_retries=3)
+        try:
+            lc = _parse_kepler_fits_bytes(resp.content)
+            if lc is not None and len(lc) > 0:
+                lcs.append(lc)
+        except Exception as exc:
+            logger.debug("Skipping unreadable FITS %s: %s", url, exc)
 
     if not lcs:
         raise ValueError(f"No readable light-curve quarters for kepid={kepid}")
@@ -245,8 +261,9 @@ def _process_koi_from_star(
     except Exception:
         lc_flat = lc_clean.flatten(window_length=win, polyorder=2)
 
-    folded = lc_flat.fold(period=period, epoch_time=epoch, normalize_phase=True, wrap_phase=0.5)
+    folded = lc_flat.fold(period=period, epoch_time=epoch, normalize_phase=True)
     ph = np.asarray(folded.phase.value, dtype=float)
+    ph = ((ph + 0.5) % 1.0) - 0.5
     fl = np.asarray(folded.flux.value, dtype=float)
     valid = np.isfinite(ph) & np.isfinite(fl)
     if int(valid.sum()) < 30:
@@ -317,7 +334,8 @@ def _process_kepid_group(
     if not pending:
         return successes, failures
 
-    max_q = max(12 if float(r["koi_period"]) > 120.0 else 6 for r in pending)
+    max_p = max(float(r["koi_period"]) for r in pending)
+    max_q = 7 if max_p > 120.0 else (4 if max_p > 30.0 else 2)
     try:
         lc_clean = _download_and_stitch_star(kepid, max_quarters=max_q)
     except Exception as exc:
@@ -374,7 +392,7 @@ def download_and_cache_lightcurves(
             ok_rows, bad_rows = fut.result()
             successes.extend(ok_rows)
             failures.extend(bad_rows)
-            if done_idx % 200 == 0 or done_idx == len(future_map):
+            if done_idx % 100 == 0 or done_idx == len(future_map):
                 logger.info(
                     "Light-curve progress: %d/%d stars | ok=%d | failed=%d",
                     done_idx, len(future_map), len(successes), len(failures),
@@ -413,7 +431,7 @@ def build_lightcurve_dataset(
         split_arrays[sp] = {
             "raw": raw_2d,
             "y": sub["target"].to_numpy(dtype=np.int64),
-            "kepoi": sub["kepoi_name"].astype(str).to_numpy(),
+            "kepoi": np.asarray(sub["kepoi_name"].astype(str).tolist(), dtype=str),
             "kepid": sub["kepid"].to_numpy(dtype=np.int64),
         }
 
