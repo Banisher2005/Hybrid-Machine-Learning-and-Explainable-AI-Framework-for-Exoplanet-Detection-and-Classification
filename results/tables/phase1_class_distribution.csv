@@ -1,0 +1,4 @@
+target,disposition_raw,disposition_label,count,percentage
+0,CONFIRMED,Confirmed,2746,28.7118
+1,CANDIDATE,Candidate,1979,20.6922
+2,FALSE POSITIVE,False Positive,4839,50.596

@@ -23,21 +23,29 @@ EMBED_DIR = ARTIFACTS / "embeddings"
 RESULTS = ROOT / "results"
 TABLES_DIR = RESULTS / "tables"
 FIGURES_DIR = RESULTS / "figures"
+PAPER_DIR = ROOT / "paper"
 
 ALL_DIRS = [
     SUPERDATASET_DIR, LIGHTCURVE_DIR, DATA_INTERIM, DATA_PROCESSED,
-    MODELS_DIR, PREPROC_DIR, EMBED_DIR, TABLES_DIR, FIGURES_DIR,
+    MODELS_DIR, PREPROC_DIR, EMBED_DIR, TABLES_DIR, FIGURES_DIR, PAPER_DIR,
 ]
 
 FIG_DPI = 300
 
 
 def ensure_dirs() -> None:
+    """Create all project output directories if they do not exist."""
     for d in ALL_DIRS:
         d.mkdir(parents=True, exist_ok=True)
 
 
 def set_global_seed(seed: int = SEED) -> None:
+    """Set Python, NumPy, and (if installed) TensorFlow seeds deterministically."""
     os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
+    try:
+        import tensorflow as tf  # type: ignore
+        tf.random.set_seed(seed)
+    except Exception:
+        pass

@@ -1,0 +1,31 @@
+column,reason,category,missing_pct,max_ovr_auc
+kepoi_name,"Identifier, target label, or pipeline delivery metadata",id_or_metadata,0.0,
+koi_disposition,"Identifier, target label, or pipeline delivery metadata",id_or_metadata,0.0,
+koi_pdisposition,Preliminary Robovetter disposition derived from vetting,vetting_disposition,0.0,
+koi_score,Robovetter disposition score (post-vetting leakage),vetting_score,15.7884,0.971094
+koi_fpflag_nt,NASA Kepler false-positive flag: not transit-like,vetting_fpflag,0.0,0.657115
+koi_fpflag_ss,NASA Kepler false-positive flag: stellar eclipse,vetting_fpflag,0.0,0.72666
+koi_fpflag_co,NASA Kepler false-positive flag: centroid offset,vetting_fpflag,0.0,0.695185
+koi_fpflag_ec,NASA Kepler false-positive flag: ephemeris match,vetting_fpflag,0.0,0.61862
+koi_teq_err1,Missingness 100.0% exceeds 60% threshold,missing_gt_60pct,100.0,
+koi_teq_err2,Missingness 100.0% exceeds 60% threshold,missing_gt_60pct,100.0,
+koi_tce_delivname,"Identifier, target label, or pipeline delivery metadata",id_or_metadata,3.6177,
+fpp_prob,Vespa false-positive probability vetting output,vespa_vetting,17.6495,0.87741
+fpp_score,Vespa vetting score,vespa_vetting,17.6495,0.612724
+fpp_delivname,"Identifier, target label, or pipeline delivery metadata",id_or_metadata,15.7884,
+fpp_spec_occrate,Vespa specific occurrence rate vetting prior,vespa_vetting,17.6495,0.806362
+fpp_secthresh,Vespa secondary eclipse threshold,vespa_vetting,16.6876,0.683181
+fpp_maxrad,Vespa maximum exclusion radius,vespa_vetting,16.6876,0.733278
+fpp_prob_heb,Vespa hierarchical eclipsing binary probability,vespa_vetting,17.6495,0.532267
+fpp_prob_ueb,Vespa background/undiluted eclipsing binary probability,vespa_vetting,17.6495,0.551183
+fpp_prob_beb,Vespa blended eclipsing binary probability,vespa_vetting,17.6495,0.680688
+fpp_prob_heb_dbl,Vespa double-period HEB probability,vespa_vetting,17.6495,0.622817
+fpp_prob_ueb_dbl,Vespa double-period UEB probability,vespa_vetting,17.6495,0.650179
+fpp_prob_beb_dbl,Vespa double-period BEB probability,vespa_vetting,17.6495,0.683576
+pl_name,Confirmed-planet name (non-null only for CONFIRMED),post_label_confirmed,87.9757,
+ra_confirmed,Confirmed-table RA (non-null only for CONFIRMED),post_label_confirmed,87.9757,0.519856
+dec_confirmed,Confirmed-table Dec (non-null only for CONFIRMED),post_label_confirmed,87.9757,0.546227
+toi,Missingness 99.5% exceeds 60% threshold,missing_gt_60pct,99.4877,0.59058
+ra_tess,Missingness 99.5% exceeds 60% threshold,missing_gt_60pct,99.4877,0.67029
+dec_tess,Missingness 99.5% exceeds 60% threshold,missing_gt_60pct,99.4877,0.858696
+kepid,"Identifier, target label, or pipeline delivery metadata",id_or_metadata,0.0,0.562154

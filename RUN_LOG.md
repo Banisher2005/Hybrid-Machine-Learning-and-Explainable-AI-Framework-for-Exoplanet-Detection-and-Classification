@@ -1,0 +1,8 @@
+# Run Log (Errors, Fixes, and Verification)
+
+- `2026-12-15T10:36+05:30` [Phase 0]: Cloned repository, placed `kaggle.json` into `~/.kaggle/kaggle.json`, installed Python 3.11.9 via `winget`.
+- `2026-12-15T10:43+05:30` [Phase 0]: Created `.venv` with pinned `requirements.txt` + `tensorflow==2.15.0` + `pytest` + `ruff`. `scripts/verify_env.py` passed (`numpy 1.26.4`, `tensorflow 2.15.0`, seeded RNG reproducible). Downloaded `chandavandann/nasa-exoplanet-ml-superdataset` (7 CSVs).
+- `2026-12-15T10:44+05:30` [Tests]: Unit tests for `queue_tier`, `cnn_model`, `stack_tier`, `xai` passed (`15 passed`), `phase8_report` passed (`4 passed`).
+- `2026-12-15T10:48+05:30` [Phase 1]: Identified 30,126 -> 9,564 `kepoi_name` row inflation in `merged_exoplanet_superdataset.csv` from `Transiting_Planets_Table.csv` join; deduplicated and joined `kepid` from `cumulative.csv`. Dropped 30 leakage/high-missing/ID columns (`results/tables/leakage_audit.csv`), retained 57 physical features.
+- `2026-12-15T10:49+05:30` [Phase 2]: Hit `ValueError: Object arrays cannot be loaded when allow_pickle=False` on `kepoi_name` in `splits_arrays.npz`. Fixed `_save_split_npz` to store fixed-width `<U` strings via `np.asarray(..., dtype=str)` and updated loader; re-ran Phase 2 (`train=6694`, `val=1435`, `test=1435`, max class ratio drift `0.0047 pp`).
+- `2026-12-15T10:51+05:30` [Phase 3]: Ran 5-fold `StratifiedGroupKFold` CV + test evaluation for RF (`Acc=0.7672`, `Macro-F1=0.7423`, `Conf-F1=0.8447`, `AUC=0.9102`) and XGBoost (`Acc=0.7889`, `Macro-F1=0.7588`, `Conf-F1=0.8582`, `AUC=0.9190`). `pytest tests/test_phase1_phase2.py` passed (`3 passed`).

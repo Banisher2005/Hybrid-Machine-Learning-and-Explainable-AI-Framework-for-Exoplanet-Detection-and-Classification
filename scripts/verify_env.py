@@ -6,8 +6,8 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 import config
 
 PACKAGES = [
-    "numpy", "scipy", "pandas", "sklearn", "xgboost", "imblearn",
-    "shap", "astropy", "lightkurve", "matplotlib", "seaborn",
+    "numpy", "scipy", "pandas", "pyarrow", "sklearn", "xgboost", "imblearn",
+    "tensorflow", "shap", "astropy", "lightkurve", "matplotlib", "seaborn", "pytest",
 ]
 
 
